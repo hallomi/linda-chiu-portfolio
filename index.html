@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linda Chiu - Product Manager & Engineer</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="nav-container">
+            <div class="nav-content">
+                <h1 class="logo">Linda</h1>
+                <ul class="nav-menu">
+                    <li><a href="#home" @click="currentPage = 'home'" :class="{active: currentPage === 'home'}">Home</a></li>
+                    <li><a href="#about" @click="currentPage = 'about'" :class="{active: currentPage === 'about'}">About</a></li>
+                    <li><a href="#projects" @click="currentPage = 'projects'" :class="{active: currentPage === 'projects'}">Projects</a></li>
+                    <li><a href="#lab" @click="currentPage = 'lab'" :class="{active: currentPage === 'lab'}">Lab</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Home Section -->
+            <section v-if="currentPage === 'home'" class="home-section">
+                <div class="home-card">
+                    <div class="profile-image">
+                        <!-- Replace this div with your photo -->
+                        <!-- <div class="image-placeholder">Your Photo Here</div> -->
+                        <!-- When you have a photo, use this instead:-->
+                        <img src="images/profile.jpg" alt="Linda Chiu" 
+                             style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover;">
+                    </div>
+                    <h2 class="tagline">Product Manager with Legal Mind & Technical Hands</h2>
+                    <p class="subtitle">Bridging law, technology, and user experience to build impactful products</p>
+                    
+                    <div class="project-preview">
+                        <div v-for="project in featuredProjects" :key="project.id" 
+                             class="preview-card" 
+                             @click="viewProject(project)">
+                            <h3>{{ project.title }}</h3>
+                            <p>{{ project.subtitle }}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section v-if="currentPage === 'about'" class="about-section">
+                <div class="content-card">
+                    <div class="about-layout">
+                        <div class="about-image">
+                            <!-- Replace this div with your photo -->
+                            <!-- <div class="image-placeholder">Photo of You</div> -->
+                            <!-- When you have a photo, use this instead:-->
+                            <img src="images/profile-about.jpg" alt="Linda Chiu" 
+                                 style="width: 100%; height: 320px; border-radius: 12px; object-fit: cover;">
+                        </div>
+                        <div class="about-content">
+                            <h2>Hi! I'm Linda 🙋‍♀️</h2>
+                            <p class="intro">
+                                Product Manager with a unique journey from law to technology. I combine legal expertise, 
+                                technical depth, and user-centered design to build products that solve real problems.
+                            </p>
+                            <p>
+                                My journey started in a law firm🌱 I kept seeing the same friction points in legal-tech workflows, 
+                                so I did what any curious person would do—I became a product manager and software engineer to fix them. 
+                                At my last job, I shipped features that boosted conversion by 15% and slashed bad debt by 28%.
+
+                            </p>
+                            <p>
+                                Armed with a fresh Computer Science Master's from UChicago, I now combine legal precision with technical execution. 
+                                But here's what really lights me up: I love exploring ideas across disciplines and writing about them. My happiest moment 
+                                recently? Discovering my thesis on digital economy competition law was cited by researchers in law, business, 
+                                AND communications—proof that the magic happens when fields collide.
+                            </p>
+                            <p>
+                                I'm also a connector at heart. From organizing intimate gatherings to collaborate across teams, I believe 
+                                the best innovations happen when diverse minds come together💕
+                            </p>    
+                            
+                            <div class="core-strengths">
+                                <h3>Core Strengths</h3>
+                                <ul>
+                                    <li><strong>Technical Depth:</strong> Hands-on engineering experience with system architecture</li>
+                                    <li><strong>Cross-cultural Leadership:</strong> Navigated Japanese HQ and US team stakeholder management</li>
+                                    <li><strong>User Research:</strong> Conducted 50+ user interviews to define product requirements</li>
+                                    <li><strong>Data-Driven:</strong> A/B testing, analytics, and metrics-focused optimization</li>
+                                </ul>
+                            </div>
+
+                            <div class="contact-section">
+                                <h3>Get in Touch</h3>
+                                <div class="contact-links">
+                                    <a href="mailto:lindachiu199@gmail.com" class="contact-card">
+                                        <span class="icon">📧</span>
+                                        <span>EMAIL</span>
+                                    </a>
+                                    <a href="https://linkedin.com/in/chun-hui-chiu/" target="_blank" class="contact-card">
+                                        <span class="icon">💼</span>
+                                        <span>LINKEDIN</span>
+                                    </a>
+                                    <a href="https://drive.google.com/file/d/1DWDGqPSS9V_nFBVTnQ_M7pRjcWbX2Jct/view?usp=sharing" target="_blank" class="contact-card">
+                                        <span class="icon">📄</span>
+                                        <span>RESUME</span>
+                                    </a>
+                                    <a href="https://medium.com/@lindachiu0227" target="_blank" class="contact-card">
+                                        <span class="icon">✍️</span>
+                                        <span>MEDIUM</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section v-if="currentPage === 'projects'" class="projects-section">
+                <h2>Professional Projects</h2>
+                <div class="projects-grid">
+                    <div v-for="project in professionalProjects" :key="project.id" 
+                         class="project-card"
+                         @click="viewProject(project)">
+                        <div class="project-image">
+                            <img v-if="project.image" :src="project.image" :alt="project.title" 
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                            <div v-else class="image-placeholder">{{ project.imagePlaceholder }}</div>
+                        </div>
+                        <div class="project-info">
+                            <h3>{{ project.title }}</h3>
+                            <p class="project-subtitle">{{ project.subtitle }}</p>
+                            <div class="project-tags">
+                                <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lab Section -->
+            <section v-if="currentPage === 'lab'" class="side-projects-section">
+                <h2>Passion Projects</h2>
+                <p class="section-intro">Things I'm passionate about outside of product management</p>
+                <div class="projects-grid">
+                    <div v-for="project in sideProjects" :key="project.id" 
+                         class="project-card"
+                         @click="viewProject(project)">
+                        <div class="project-image">
+                            <img v-if="project.image" :src="project.image" :alt="project.title" 
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                            <div v-else class="image-placeholder">{{ project.imagePlaceholder }}</div>
+                        </div>
+                        <div class="project-info">
+                            <h3>{{ project.title }}</h3>
+                            <p class="project-subtitle">{{ project.subtitle }}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Linda Chiu. All rights reserved.</p>
+        </footer>
+
+        <!-- Project Detail Modal -->
+        <div v-if="selectedProject" class="modal-overlay" @click.self="closeModal">
+            <div class="modal-content">
+                <button class="modal-close" @click="closeModal">×</button>
+                
+                <div class="modal-header-image">
+                    <img v-if="selectedProject.image" :src="selectedProject.image" :alt="selectedProject.title">
+                    <span v-else style="font-size: 5rem;">{{ selectedProject.imagePlaceholder }}</span>
+                </div>
+                
+                <div class="modal-body">
+                    <h2 class="modal-title">{{ selectedProject.title }}</h2>
+                    
+                    <div class="modal-meta">
+                        <div class="meta-item" v-if="selectedProject.role">
+                            <span class="meta-label">Role</span>
+                            <span class="meta-value">{{ selectedProject.role }}</span>
+                        </div>
+                        <div class="meta-item" v-if="selectedProject.duration">
+                            <span class="meta-label">Duration</span>
+                            <span class="meta-value">{{ selectedProject.duration }}</span>
+                        </div>
+                    </div>
+                    
+                    <p class="modal-description">{{ selectedProject.description }}</p>
+                    
+                    <div class="modal-impact-box" v-if="selectedProject.impact">
+                        <h3>Impact</h3>
+                        <p>{{ selectedProject.impact }}</p>
+                    </div>
+                    
+                    <div class="modal-section" v-if="selectedProject.highlights">
+                        <h3>Key Highlights</h3>
+                        <ul class="modal-highlights">
+                            <li v-for="highlight in selectedProject.highlights" :key="highlight">
+                                {{ highlight }}
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Podcast Embeds -->
+                    <div class="modal-section" v-if="selectedProject.spotifyUrl || selectedProject.appleUrl">
+                        <h3>Listen to the Podcast</h3>
+                        
+                        <!-- Spotify Player -->
+                        <div class="modal-embed" v-if="selectedProject.spotifyUrl">
+                            <h4 style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Spotify</h4>
+                            <iframe :src="selectedProject.spotifyUrl" allowfullscreen></iframe>
+                        </div>
+                        
+                        <!-- Apple Podcasts Player -->
+                        <div class="modal-embed" v-if="selectedProject.appleUrl">
+                            <h4 style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Apple Podcasts</h4>
+                            <iframe :src="selectedProject.appleUrl" allowfullscreen allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" 
+                                    style="height: 175px; border-radius: 12px; border: 1px solid var(--border);"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Keep old podcastUrl for backward compatibility -->
+                    <div class="modal-section" v-if="selectedProject.podcastUrl && !selectedProject.spotifyUrl && !selectedProject.appleUrl">
+                        <h3>Listen to the Podcast</h3>
+                        <div class="modal-embed">
+                            <iframe :src="selectedProject.podcastUrl" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    
+                    <!-- Video/Link Embed Example -->
+                    <div class="modal-section" v-if="selectedProject.videoUrl">
+                        <h3>Watch Demo</h3>
+                        <div class="modal-embed">
+                            <iframe :src="selectedProject.videoUrl" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-section" v-if="selectedProject.skills">
+                        <h3>Technologies & Skills</h3>
+                        <div class="modal-skills">
+                            <span v-for="skill in selectedProject.skills" :key="skill" class="modal-skill-tag">
+                                {{ skill }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="modal-section" v-if="selectedProject.githubUrl">
+                        <h3>GitHub Repository</h3>
+                        <a :href="selectedProject.githubUrl" target="_blank" 
+                           style="color: var(--accent); text-decoration: none; font-weight: 500;">
+                            View on GitHub 👩‍💻
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue.js -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*~
+
+# README files
+*.md
+README.md
+COLOR_GUIDE.md
+IMAGE_GUIDE.md
+MODAL_GUIDE.md
+README_comprehend.md
